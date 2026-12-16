@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اطلس حرکات باشگاه</title>
-<meta name="claude:search" content="An animated atlas of gym exercises. Pick a body region, click a muscle on the front or back body map, and watch a mannequin perform each exercise while the target muscle glows and bulges as it contracts. Exercise names appear in Persian, English and Brazilian Portuguese, with the exact muscle part worked, helper muscles, joint angle and movement phase. Like an anatomy exercise library or workout encyclopedia.">
+<meta name="claude:search" content="An animated atlas of gym exercises. Pick a body region, click a muscle on the front or back body map, and watch a mannequin perform each exercise while the target muscle glows and bulges as it contracts. Exercise names appear in Persian, English and Brazilian Portuguese, with the exact muscle part worked, helper muscles, joint angle and movement phase. Like an anatomy exercise library or workout encyclopedia. Each exercise also lists its alternatives and equivalents on every common gym equipment type (barbell, dumbbell, cable, selectorized and plate-loaded machines, Smith machine, kettlebell, band, bodyweight), each with its own animation and an equipment filter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,25 @@ button:focus-visible,input:focus-visible,.seg input:focus-visible+span{outline:3
 .card b{display:block;font-weight:600}
 .card small{display:block;color:var(--mute);font-size:13px}
 .empty{color:var(--mute)}
+.altbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#altb{display:inline-flex;align-items:center;gap:8px;background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+#altb svg{width:18px;height:18px}
+#altb[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.vb{font-size:14px;border-radius:99px;padding:4px 12px;background:light-dark(#ffe3df,#3b1714);color:light-dark(#9b1d12,#ffb3aa)}
+.alt{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.alt .hint{margin:0 0 8px}
+.eqs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.eqs button{font-size:14px;border-radius:99px;padding:2px 12px;min-height:40px}
+.eqs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ai{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;text-align:start;padding:6px;border-radius:12px;line-height:1.35}
+.ai svg{width:76px;height:57px;border-radius:8px;background:linear-gradient(170deg,var(--stage),var(--stage2));display:block}
+.ai b{display:block;font-size:15px;font-weight:600}
+.ai small{display:block;font-size:13px;color:var(--mute)}
+.ai .tag{display:inline-block;font-size:13px;border-radius:6px;padding:0 6px;margin-bottom:2px;background:light-dark(#e8ebff,#232a5c);color:light-dark(#2a3fd4,#b9c3ff)}
+.ai .tag.in{background:light-dark(#fff3d6,#3a3016);color:light-dark(#7a5300,#ffd27a)}
+.ai[aria-current=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
+
 footer.band{color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -119,6 +138,12 @@ footer.band{color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
     <h2 id="nfa"></h2>
     <p><small>English</small><span class="lt" id="nen"></span></p>
     <p><small>Português</small><span class="lt" id="npt"></span></p>
+  </div>
+  <div class="altbar"><button type="button" id="altb" aria-expanded="false" aria-controls="alt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h9M8 1l3 3-3 3M14 12H5M8 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="altt">حرکات جایگزین و معادل</span></button><span class="vb" id="vb" hidden></span></div>
+  <div id="alt" class="alt" hidden>
+    <p class="hint" id="alth"></p>
+    <div class="eqs" id="eqs" role="group" aria-label="فیلتر تجهیزات"></div>
+    <div class="alist" id="al"></div>
   </div>
   <div class="tgt">
     <div class="box"><h3><span class="dot"></span><span id="tm"></span></h3><p id="tp"></p></div>
@@ -265,7 +290,7 @@ const EX=[
  pt:'تمرکز روی چهارسر ران، به‌ویژه پهن داخلی و خارجی. چون تنه صاف‌تر می‌ماند فشار کمتری به کمر می‌آید و زانو جلوتر می‌رود.',
  cue:'آرنج‌ها بالا و رو به جلو تا هالتر روی سرشانه‌ها بماند؛ سینه را بالا نگه دارید.',
  pr:[{k:'bar',at:'wn',r:24}],b:{A:[100,150],Ln:PL,Lf:PF},f:[{t:178},{x:182,y:240,t:162}],c:0,e:1,j:'kn',tr:'wn'},
-{id:'leg-press',n:['پرس پا دستگاه ۴۵ درجه','45° Leg Press','Leg press 45°'],v:'s',m:['quads','glutes'],s:['adductors','hamstrings'],
+{id:'leg-press',eq:'pl',n:['پرس پا دستگاه ۴۵ درجه','45° Leg Press','Leg press 45°'],v:'s',m:['quads','glutes'],s:['adductors','hamstrings'],
  pt:'چهارسر ران (به‌ویژه پهن‌ها) و سرینی بزرگ. پا بالاتر روی صفحه = سرینی و همسترینگ بیشتر؛ پا پایین‌تر = چهارسر بیشتر.',
  cue:'کمر و لگن به پشتی چسبیده بماند و در انتها زانو را کامل قفل نکنید.',
  pr:[{k:'rail',p:[[176,252],[322,106]]},{k:'bench',p:[[132,268],[62,198]],legs:0},{k:'bench',p:[[120,276],[178,276]]},{k:'sled',at:'n'}],
@@ -510,6 +535,269 @@ const EX=[
 ];
 const EXi={};EX.forEach((e,i)=>{EXi[e.id]=e;e.i=i});
 const MCAT={};for(const e of EX)for(const m of e.m)(MCAT[m]||=[]).push(e);
+/* ---------- alternatives across equipment ---------- */
+const EQ={bb:['هالتر','Barbell','Barra'],db:['دمبل','Dumbbell','Halter'],cb:['سیم‌کش','Cable','Polia (cabo)'],mc:['دستگاه وزنه‌دار','Selectorized machine','Máquina'],pl:['دستگاه صفحه‌ای','Plate-loaded machine','Máquina articulada'],sm:['اسمیت','Smith machine','Smith'],bw:['وزن بدن','Bodyweight','Peso corporal'],bd:['کش','Resistance band','Elástico'],kb:['کتل‌بل','Kettlebell','Kettlebell'],wp:['صفحه وزنه','Weight plate','Anilha']};
+const KBG=[{k:'kb',at:'wc'}];
+// [eq, fa, en, pt, base(0 = first member), approx(1 = pattern only), note, props]
+const FAM={
+squat:{fa:'اسکات و پرس پا',ex:['back-squat','front-squat','leg-press'],a:[
+ ['sm','اسکات اسمیت','Smith Machine Squat','Agachamento no Smith',0,0,'مسیر هالتر ثابت است؛ پاها را کمی جلوتر بگذارید تا فشار زانو کمتر شود.'],
+ ['pl','هک اسکات دستگاه','Hack Squat Machine','Agachamento hack (máquina)',0,1,'پشت روی پد زاویه‌دار؛ تمرکز بیشتر روی چهارسر با فشار کمتر روی کمر.'],
+ ['pl','پندولوم اسکات','Pendulum Squat','Agachamento pêndulo',0,1,'مسیر قوسی دستگاه عمق زیاد با فشار کم روی کمر می‌دهد؛ عالی برای چهارسر.'],
+ ['mc','بلت اسکات دستگاه','Belt Squat Machine','Agachamento com cinto (belt squat)',0,1,'وزنه با کمربند از لگن آویزان است؛ بدون فشار روی ستون مهره.'],
+ ['mc','وی‌اسکات دستگاه','V-Squat Machine','Agachamento V-squat',0,1,'پدهای سرشانه و مسیر ثابت؛ مناسب تمرکز روی چهارسر و سرینی.'],
+ ['db','گابلت اسکات دمبل','Dumbbell Goblet Squat','Agachamento goblet com halter','front-squat',0,'دمبل را عمودی جلوی سینه بگیرید؛ تنه خودبه‌خود صاف می‌ماند.',[{k:'dbv',at:'wc'}]],
+ ['kb','گابلت اسکات کتل‌بل','Kettlebell Goblet Squat','Agachamento goblet com kettlebell','front-squat',0,'کتل‌بل را از دسته جلوی سینه بگیرید و آرنج‌ها بین زانوها پایین بروند.',KBG],
+ ['bw','اسکات با وزن بدن','Bodyweight Squat','Agachamento livre (peso corporal)','front-squat',0,'دست‌ها جلو برای تعادل؛ برای گرم کردن و یادگیری الگو.'],
+ ['bd','اسکات با کش','Banded Squat','Agachamento com elástico','front-squat',0,'کش زیر پا و روی شانه؛ مقاومت در بالای حرکت بیشتر می‌شود.'],
+ ['pl','پرس پا افقی','Horizontal (Seated) Leg Press','Leg press horizontal','leg-press',1,'نشسته و هل دادن رو به جلو؛ همان عضلات پرس پا ۴۵ درجه.'],
+ ['mc','پرس پا دستگاه وزنه‌دار','Selectorized Leg Press','Leg press na máquina (placas)','leg-press',0,'تغییر وزنه با پین؛ پاها وسط صفحه.']]},
+lunge:{fa:'لانج و حرکات تک‌پا',ex:['lunge','bulgarian'],a:[
+ ['bb','لانج هالتر','Barbell Lunge','Afundo com barra',0,1,'هالتر روی پشت مثل اسکات؛ گام‌ها کنترل‌شده.'],
+ ['sm','اسپلیت اسکات اسمیت','Smith Machine Split Squat','Afundo no Smith',0,0,'مسیر ثابت؛ تمرکز روی پای جلو بدون نگرانی تعادل.'],
+ ['kb','لانج کتل‌بل','Kettlebell Lunge','Afundo com kettlebell',0,0,''],
+ ['bw','لانج با وزن بدن','Bodyweight Lunge','Afundo (peso corporal)',0,0,''],
+ ['db','لانج معکوس دمبل','Dumbbell Reverse Lunge','Afundo reverso com halteres',0,0,'گام به عقب فشار کمتری به زانوی جلو می‌آورد.'],
+ ['db','استپ‌آپ روی جعبه','Box Step-up','Subida no banco (step-up)',0,1,'پای کامل روی جعبه، فقط با پای بالا بلند شوید.'],
+ ['cb','لانج معکوس سیم‌کش','Cable Reverse Lunge','Afundo reverso no cabo',0,0,'']]},
+kneeext:{fa:'باز کردن زانو',ex:['leg-extension'],a:[
+ ['mc','جلو پا تک‌پا دستگاه','Single-Leg Leg Extension','Cadeira extensora unilateral',0,0,'هر پا جدا؛ برای اصلاح عدم تعادل دو پا.'],
+ ['pl','جلو پا دستگاه صفحه‌ای','Plate-Loaded Leg Extension','Cadeira extensora articulada',0,0,''],
+ ['cb','جلو پا سیم‌کش','Cable Leg Extension','Extensão de joelho no cabo',0,0,'سیم‌کش پایین با بند مچ؛ روی نیمکت بنشینید.'],
+ ['bd','جلو پا با کش','Banded Leg Extension','Extensão de joelho com elástico',0,0,''],
+ ['bw','سیسی اسکات','Sissy Squat','Agachamento sissy',0,1,'زانوها جلو و تنه عقب؛ راست رانی در کشش شدید کار می‌کند.']]},
+hinge:{fa:'لولای لگن (ددلیفت)',ex:['rdl','deadlift','good-morning'],a:[
+ ['db','ددلیفت رومانیایی دمبل','Dumbbell RDL','Stiff com halteres','rdl',0,'دمبل‌ها جلوی ران و ساق سُر بخورند.'],
+ ['sm','ددلیفت رومانیایی اسمیت','Smith Machine RDL','Stiff no Smith','rdl',0,''],
+ ['bb','ددلیفت با هالتر شش‌ضلعی','Trap Bar Deadlift','Levantamento terra com barra hexagonal','deadlift',0,'دست‌ها کنار بدن؛ چهارسر بیشتر و کمر کمتر درگیر است.'],
+ ['bb','ددلیفت سومو','Sumo Deadlift','Levantamento terra sumô','deadlift',1,'پاها باز و دست‌ها داخل؛ نزدیک‌کننده‌ها و سرینی بیشتر.'],
+ ['kb','ددلیفت کتل‌بل','Kettlebell Deadlift','Levantamento terra com kettlebell','deadlift',0,'',[{k:'kb',at:'wc'}]],
+ ['kb','کتل‌بل سوئینگ','Kettlebell Swing','Swing com kettlebell','rdl',1,'نیرو از ضربه لگن است نه از دست‌ها.',KBG],
+ ['cb','پول‌تروی سیم‌کش','Cable Pull-Through','Pull-through no cabo','rdl',0,'سیم‌کش پایین پشت سر، طناب بین پاها.',[{k:'tower',x:24},{k:'cable',fr:[30,318],to:'wn'},{k:'grip',sd:'n'}]],
+ ['db','ددلیفت تک‌پا دمبل','Single-Leg Dumbbell RDL','Stiff unilateral com halter','rdl',1,'یک پا عقب بالا می‌رود؛ تعادل و سرینی میانی هم درگیرند.'],
+ ['mc','دستگاه هیپ هینج','Hip Hinge / Glute Drive Machine','Máquina de extensão de quadril',0,1,''],
+ ['bd','گود مورنینگ با کش','Banded Good Morning','Bom dia com elástico','good-morning',0,'']]},
+kneeflex:{fa:'خم کردن زانو',ex:['leg-curl'],a:[
+ ['mc','پشت پا نشسته دستگاه','Seated Leg Curl','Cadeira flexora',0,1,'ران در حالت خم، همسترینگ کشیده‌تر کار می‌کند؛ تحقیقات رشد بیشتری نشان داده‌اند.'],
+ ['mc','پشت پا ایستاده تک‌پا','Standing Leg Curl Machine','Flexora em pé',0,1,''],
+ ['cb','پشت پا سیم‌کش','Cable Leg Curl','Flexão de joelho no cabo',0,0,''],
+ ['db','پشت پا دمبل خوابیده','Dumbbell Lying Leg Curl','Flexora com halter',0,0,'دمبل بین دو کف پا.'],
+ ['bw','نوردیک','Nordic Hamstring Curl','Flexão nórdica',0,1,'زانو روی زمین و پاشنه قفل؛ آرام به جلو بیفتید (اکسنتریک سنگین).'],
+ ['bw','پشت پا روی توپ','Stability Ball Leg Curl','Flexora na bola suíça',0,1,''],
+ ['bd','پشت پا با کش','Banded Leg Curl','Flexora com elástico',0,0,'']]},
+glute:{fa:'باز کردن ران (باسن)',ex:['hip-thrust','cable-kickback'],a:[
+ ['sm','هیپ تراست اسمیت','Smith Machine Hip Thrust','Elevação pélvica no Smith','hip-thrust',0,''],
+ ['mc','هیپ تراست دستگاه','Hip Thrust Machine','Máquina de elevação pélvica','hip-thrust',0,'کمربند دستگاه روی لگن؛ تنظیم سریع بدون جابه‌جایی هالتر.'],
+ ['db','هیپ تراست دمبل','Dumbbell Hip Thrust','Elevação pélvica com halter','hip-thrust',0,'',[{k:'dbv',at:'wc',r:1}]],
+ ['bw','پل باسن','Glute Bridge','Ponte de glúteo','hip-thrust',1,'پشت روی زمین به جای نیمکت؛ دامنه کوتاه‌تر.'],
+ ['bd','هیپ تراست با کش','Banded Hip Thrust','Elevação pélvica com elástico','hip-thrust',0,''],
+ ['mc','کیک‌بک باسن دستگاه','Glute Kickback Machine','Glúteo na máquina (coice)','cable-kickback',0,''],
+ ['bd','کیک‌بک با کش','Banded Kickback','Coice com elástico','cable-kickback',0,''],
+ ['bw','کیک‌بک چهار دست و پا','Quadruped Donkey Kick','Coice de quatro apoios','cable-kickback',1,'']]},
+abd:{fa:'دور کردن ران',ex:['hip-abduction','cable-abduction'],a:[
+ ['mc','ابداکشن دستگاه مولتی‌هیپ','Multi-Hip Machine Abduction','Abdução na máquina multi-hip','cable-abduction',0,''],
+ ['bd','راه رفتن جانبی با کش','Lateral Band Walk','Caminhada lateral com elástico','cable-abduction',1,'کش دور زانو یا مچ؛ زانوها همیشه رو به بیرون.'],
+ ['bd','کلم‌شل با کش','Banded Clamshell','Ostra com elástico (clamshell)','hip-abduction',1,''],
+ ['bw','ابداکشن خوابیده به پهلو','Side-Lying Hip Abduction','Abdução deitado de lado','cable-abduction',1,'']]},
+add:{fa:'نزدیک کردن ران',ex:['hip-adduction','sumo-squat'],a:[
+ ['cb','اداکشن ایستاده سیم‌کش','Standing Cable Hip Adduction','Adução de quadril no cabo','cable-abduction',1,'سیم‌کش از بیرون؛ پا را به سمت خط وسط بکشید.'],
+ ['mc','اداکشن دستگاه مولتی‌هیپ','Multi-Hip Machine Adduction','Adução na máquina multi-hip','cable-abduction',1,''],
+ ['kb','اسکات سومو کتل‌بل','Kettlebell Sumo Squat','Agachamento sumô com kettlebell','sumo-squat',0,'',[{k:'kb',at:'hc'}]],
+ ['bb','اسکات سومو هالتر','Barbell Sumo Squat','Agachamento sumô com barra','sumo-squat',0,''],
+ ['bw','کپنهاگن پلانک','Copenhagen Plank','Prancha Copenhagen','sumo-squat',1,'پای بالایی روی نیمکت؛ نزدیک‌کننده‌ها بدن را بالا نگه می‌دارند.']]},
+calf:{fa:'ساق پا',ex:['calf-raise','seated-calf'],a:[
+ ['mc','ساق پا ایستاده دستگاه','Standing Calf Raise Machine','Panturrilha em pé na máquina','calf-raise',0,'پدها روی شانه؛ زانو صاف = دوقلو.'],
+ ['sm','ساق پا اسمیت','Smith Machine Calf Raise','Panturrilha no Smith','calf-raise',0,''],
+ ['bb','ساق پا هالتر','Barbell Calf Raise','Panturrilha com barra','calf-raise',0,''],
+ ['pl','ساق پا با دستگاه پرس پا','Leg Press Calf Raise','Panturrilha no leg press','calf-raise',1,'فقط نوک پا روی لبه صفحه؛ زانو صاف.'],
+ ['mc','ساق پا خرکی','Donkey Calf Raise','Panturrilha burrinho','calf-raise',1,'تنه خم به جلو؛ دوقلو در کشش بیشتر.'],
+ ['bw','ساق پا تک‌پا','Single-Leg Calf Raise','Panturrilha unilateral','calf-raise',0,''],
+ ['pl','ساق پا نشسته دستگاه صفحه‌ای','Plate-Loaded Seated Calf','Panturrilha sentado articulada','seated-calf',0,'زانو خم = نعلی.']]},
+flatpress:{fa:'پرس سینه صاف',ex:['bench-press','push-up'],a:[
+ ['db','پرس سینه دمبل','Dumbbell Bench Press','Supino reto com halteres','bench-press',0,'دامنه بیشتر از هالتر و هر دست جدا کار می‌کند.'],
+ ['sm','پرس سینه اسمیت','Smith Machine Bench Press','Supino reto no Smith','bench-press',0,''],
+ ['mc','پرس سینه دستگاه نشسته','Seated Chest Press Machine','Supino máquina sentado','bench-press',1,'نشسته با پشتی؛ مسیر ثابت و ایمن بدون یار کمکی.'],
+ ['pl','پرس سینه دستگاه صفحه‌ای (همر)','Plate-Loaded Chest Press (Hammer Strength)','Supino articulado','bench-press',1,'هر دست مستقل حرکت می‌کند.'],
+ ['cb','پرس سینه سیم‌کش ایستاده','Standing Cable Chest Press','Supino em pé no cabo','bench-press',1,''],
+ ['kb','پرس زمین کتل‌بل','Kettlebell Floor Press','Supino no chão com kettlebell','bench-press',1,''],
+ ['bd','شنا با کش','Banded Push-up','Flexão com elástico','push-up',0,'کش پشت کمر و زیر دست‌ها؛ بالای حرکت سنگین‌تر.'],
+ ['bw','شنا با زانو','Knee Push-up','Flexão com joelhos apoiados','push-up',1,'نسخه آسان‌تر برای شروع.']]},
+incline:{fa:'پرس بالاسینه',ex:['incline-db-press'],a:[
+ ['bb','پرس بالاسینه هالتر','Incline Barbell Bench Press','Supino inclinado com barra',0,0,''],
+ ['sm','پرس بالاسینه اسمیت','Incline Smith Machine Press','Supino inclinado no Smith',0,0,''],
+ ['mc','پرس بالاسینه دستگاه','Incline Chest Press Machine','Supino inclinado na máquina',0,1,''],
+ ['pl','پرس بالاسینه دستگاه صفحه‌ای','Plate-Loaded Incline Press','Supino inclinado articulado',0,1,''],
+ ['cb','پرس بالاسینه سیم‌کش','Incline Cable Press','Supino inclinado no cabo',0,0,'نیمکت شیب‌دار بین دو سیم‌کش پایین.'],
+ ['bw','شنا با پای بالا','Feet-Elevated (Decline) Push-up','Flexão com pés elevados','push-up',1,'پای بالاتر = سینه بالایی بیشتر.']]},
+lower:{fa:'زیرسینه و دیپ',ex:['decline-press','chest-dip'],a:[
+ ['db','پرس زیرسینه دمبل','Decline Dumbbell Press','Supino declinado com halteres','decline-press',0,''],
+ ['sm','پرس زیرسینه اسمیت','Decline Smith Machine Press','Supino declinado no Smith','decline-press',0,''],
+ ['mc','دیپ کمکی دستگاه','Assisted Dip Machine','Paralela assistida (gravitron)','chest-dip',0,'سکوی زانو بخشی از وزن بدن را برمی‌دارد.'],
+ ['pl','دیپ نشسته دستگاه','Seated Dip Machine','Mergulho sentado na máquina','chest-dip',1,''],
+ ['bw','شنا با دست بالا','Incline Push-up','Flexão inclinada','push-up',1,'دست روی نیمکت؛ تمرکز بیشتر روی سینه پایینی.']]},
+fly:{fa:'قفسه سینه',ex:['cable-crossover','low-high-fly'],a:[
+ ['mc','پک‌دک (قفسه دستگاه)','Pec Deck Machine','Voador (peck deck)','cable-crossover',1,'دسته‌ها جلوی سینه به هم می‌رسند؛ آرنج کمی خم.'],
+ ['db','قفسه سینه دمبل','Dumbbell Fly','Crucifixo com halteres','cable-crossover',1,'روی نیمکت صاف؛ در پایین کشش زیاد، در بالا تنش کم.'],
+ ['db','قفسه بالاسینه دمبل','Incline Dumbbell Fly','Crucifixo inclinado com halteres','low-high-fly',1,''],
+ ['cb','قفسه سیم‌کش ارتفاع سینه','Mid-Height Cable Fly','Crucifixo no cabo (altura média)','cable-crossover',0,''],
+ ['cb','قفسه سیم‌کش تک‌دست','Single-Arm Cable Fly','Crucifixo unilateral no cabo','cable-crossover',0,''],
+ ['bd','قفسه با کش','Band Chest Fly','Crucifixo com elástico','cable-crossover',0,'']]},
+vpull:{fa:'کشش عمودی',ex:['pull-up','lat-pulldown'],a:[
+ ['bw','بارفیکس دست جمع (چین‌آپ)','Chin-up','Barra fixa supinada','pull-up',0,'کف دست رو به صورت؛ دوسر بیشتر کمک می‌کند.'],
+ ['mc','بارفیکس کمکی دستگاه','Assisted Pull-up Machine','Barra fixa assistida (gravitron)','pull-up',0,''],
+ ['bd','بارفیکس با کش کمکی','Band-Assisted Pull-up','Barra fixa com elástico','pull-up',0,''],
+ ['pl','لت دستگاه صفحه‌ای (همر)','Plate-Loaded Lat Pulldown','Puxada articulada','lat-pulldown',0,'دسته‌ها جدا؛ مسیر قوسی طبیعی.'],
+ ['cb','لت دست جمع (V-bar)','Close-Grip Lat Pulldown','Puxada com triângulo','lat-pulldown',0,''],
+ ['cb','لت تک‌دست سیم‌کش','Single-Arm Lat Pulldown','Puxada unilateral no cabo','lat-pulldown',0,'']]},
+row:{fa:'کشش افقی (زیربغل)',ex:['barbell-row','seated-row','db-row'],a:[
+ ['bb','تی‌بار رو','T-Bar Row','Remada cavalinho (T-bar)','barbell-row',0,'دسته V و یک سر هالتر ثابت.'],
+ ['sm','زیربغل اسمیت','Smith Machine Row','Remada no Smith','barbell-row',0,''],
+ ['pl','زیربغل دستگاه صفحه‌ای (همر)','Plate-Loaded Row (Hammer Strength)','Remada articulada','seated-row',0,''],
+ ['mc','زیربغل دستگاه سینه‌تکیه','Chest-Supported Row Machine','Remada máquina com apoio no peito','seated-row',0,'سینه روی پد؛ کمر کاملاً آزاد است.'],
+ ['db','زیربغل دمبل روی میز شیب‌دار','Chest-Supported Incline Dumbbell Row','Remada com halteres no banco inclinado','barbell-row',1,''],
+ ['bw','زیربغل معکوس','Inverted Row','Remada invertida','barbell-row',1,'زیر هالتر اسمیت آویزان؛ بدن صاف.'],
+ ['bd','زیربغل با کش','Band Row','Remada com elástico','seated-row',0,''],
+ ['kb','زیربغل کتل‌بل تک‌دست','Kettlebell Row','Remada com kettlebell','db-row',0,''],
+ ['cb','زیربغل سیم‌کش تک‌دست','Single-Arm Cable Row','Remada unilateral no cabo','seated-row',0,'']]},
+straight:{fa:'پول‌داون و پول‌اور',ex:['straight-arm-pulldown','pullover'],a:[
+ ['cb','پول‌اور با طناب','Rope Straight-Arm Pulldown','Pulldown com corda','straight-arm-pulldown',0,''],
+ ['mc','پول‌اور دستگاه','Pullover Machine','Pullover na máquina','pullover',1,''],
+ ['bb','پول‌اور هالتر','Barbell Pullover','Pullover com barra','pullover',0,''],
+ ['bd','پول‌داون دست صاف با کش','Band Straight-Arm Pulldown','Pulldown com elástico','straight-arm-pulldown',0,'']]},
+shrug:{fa:'شراگ',ex:['db-shrug'],a:[
+ ['bb','شراگ هالتر','Barbell Shrug','Encolhimento com barra',0,0,''],
+ ['sm','شراگ اسمیت','Smith Machine Shrug','Encolhimento no Smith',0,0,''],
+ ['mc','شراگ دستگاه','Shrug Machine','Encolhimento na máquina',0,0,''],
+ ['cb','شراگ سیم‌کش','Cable Shrug','Encolhimento no cabo',0,0,''],
+ ['kb','شراگ کتل‌بل','Kettlebell Shrug','Encolhimento com kettlebell',0,0,'']]},
+backext:{fa:'فیله کمر',ex:['back-extension'],a:[
+ ['mc','فیله کمر دستگاه نشسته','Seated Back Extension Machine','Extensora lombar na máquina',0,1,''],
+ ['wp','فیله کمر با صفحه وزنه','Weighted Back Extension','Hiperextensão com anilha',0,0,'صفحه را روی سینه بغل کنید.'],
+ ['bw','سوپرمن','Superman','Super-homem (lombar no solo)',0,1,'روی شکم خوابیده؛ دست و پا هم‌زمان بالا.'],
+ ['mc','ریورس هایپر','Reverse Hyperextension','Hiperextensão reversa',0,1,'بالاتنه ثابت و پاها بالا می‌آیند؛ سرینی بیشتر.']]},
+upright:{fa:'کشش تا سینه',ex:['upright-row'],a:[
+ ['cb','کشش سیم‌کش تا سینه','Cable Upright Row','Remada alta no cabo',0,0,''],
+ ['db','کشش دمبل تا سینه','Dumbbell Upright Row','Remada alta com halteres',0,0,''],
+ ['sm','آپ‌رایت رو اسمیت','Smith Machine Upright Row','Remada alta no Smith',0,0,''],
+ ['kb','آپ‌رایت رو کتل‌بل','Kettlebell Upright Row','Remada alta com kettlebell',0,0,'',[{k:'kb',at:'hc'}]]]},
+ohp:{fa:'پرس سرشانه',ex:['overhead-press','db-shoulder-press'],a:[
+ ['sm','پرس سرشانه اسمیت','Smith Machine Shoulder Press','Desenvolvimento no Smith','overhead-press',0,''],
+ ['mc','پرس سرشانه دستگاه','Shoulder Press Machine','Desenvolvimento na máquina','db-shoulder-press',0,''],
+ ['pl','پرس سرشانه دستگاه صفحه‌ای','Plate-Loaded Shoulder Press','Desenvolvimento articulado','db-shoulder-press',0,''],
+ ['db','آرنولد پرس','Arnold Press','Desenvolvimento Arnold','db-shoulder-press',1,'کف دست از رو به صورت به رو به جلو می‌چرخد؛ سرشانه جلو بیشتر.'],
+ ['kb','پرس سرشانه کتل‌بل','Kettlebell Overhead Press','Desenvolvimento com kettlebell','db-shoulder-press',0,''],
+ ['bb','لندماین پرس','Landmine Press','Desenvolvimento landmine','overhead-press',1,'مسیر مورب؛ برای شانه‌های حساس دوستانه‌تر است.'],
+ ['bw','شنای پایک','Pike Push-up','Flexão pike','overhead-press',1,'باسن بالا و سر به سمت زمین.'],
+ ['bd','پرس سرشانه با کش','Band Overhead Press','Desenvolvimento com elástico','overhead-press',0,'']]},
+lateral:{fa:'نشر از جانب',ex:['lateral-raise'],a:[
+ ['cb','نشر از جانب سیم‌کش تک‌دست','Single-Arm Cable Lateral Raise','Elevação lateral unilateral no cabo',0,0,'سیم‌کش پایین از سمت مخالف؛ تنش ثابت در کل حرکت.',[{k:'tower',x:14},{k:'cable',fr:[24,318],to:'hR'},{k:'grip',sd:'R'}]],
+ ['mc','نشر از جانب دستگاه','Lateral Raise Machine','Elevação lateral na máquina',0,0,''],
+ ['db','نشر از جانب نشسته','Seated Dumbbell Lateral Raise','Elevação lateral sentado',0,0,'بدون تاب دادن بدن.'],
+ ['db','نشر از جانب خوابیده به پهلو','Lying Side Lateral Raise','Elevação lateral deitado de lado',0,1,''],
+ ['bd','نشر از جانب با کش','Band Lateral Raise','Elevação lateral com elástico',0,0,''],
+ ['kb','نشر از جانب کتل‌بل','Kettlebell Lateral Raise','Elevação lateral com kettlebell',0,0,'']]},
+front:{fa:'نشر از جلو',ex:['front-raise'],a:[
+ ['bb','نشر از جلو هالتر','Barbell Front Raise','Elevação frontal com barra',0,0,''],
+ ['wp','نشر از جلو با صفحه وزنه','Plate Front Raise','Elevação frontal com anilha',0,0,''],
+ ['cb','نشر از جلو سیم‌کش','Cable Front Raise','Elevação frontal no cabo',0,0,''],
+ ['bd','نشر از جلو با کش','Band Front Raise','Elevação frontal com elástico',0,0,'']]},
+rear:{fa:'سرشانه پشت',ex:['reverse-pec-deck','face-pull'],a:[
+ ['db','نشر خم دمبل','Bent-Over Dumbbell Reverse Fly','Crucifixo invertido com halteres','reverse-pec-deck',0,'تنه موازی زمین؛ دست‌ها به طرفین باز شوند.'],
+ ['cb','نشر خم سیم‌کش ضربدری','Cable Reverse Fly','Crucifixo invertido no cabo','reverse-pec-deck',0,''],
+ ['bd','باز کردن کش (پول‌اپارت)','Band Pull-Apart','Abertura com elástico','reverse-pec-deck',0,'کش جلوی سینه، دست‌ها صاف به طرفین باز شوند.'],
+ ['bd','فیس‌پول با کش','Band Face Pull','Face pull com elástico','face-pull',0,''],
+ ['mc','دستگاه سرشانه پشت (پک‌دک معکوس)','Rear Delt Machine','Máquina de deltoide posterior','reverse-pec-deck',0,'']]},
+curl:{fa:'جلو بازو',ex:['barbell-curl','preacher-curl','incline-curl'],a:[
+ ['db','جلو بازو دمبل','Dumbbell Curl','Rosca alternada com halteres','barbell-curl',0,'کف دست در بالا کمی به بیرون بچرخد (سوپینیشن).'],
+ ['bb','جلو بازو هالتر EZ','EZ-Bar Curl','Rosca com barra W','barbell-curl',0,'دسته زاویه‌دار فشار کمتری به مچ می‌آورد.'],
+ ['cb','جلو بازو سیم‌کش','Cable Curl','Rosca na polia','barbell-curl',0,''],
+ ['cb','جلو بازو بایسیان سیم‌کش','Bayesian Cable Curl','Rosca Bayesian no cabo','incline-curl',1,'پشت به سیم‌کش؛ بازو پشت بدن مثل جلو بازو شیب‌دار.'],
+ ['mc','جلو بازو لاری دستگاه','Preacher Curl Machine','Rosca Scott na máquina','preacher-curl',0,''],
+ ['db','جلو بازو تمرکزی','Concentration Curl','Rosca concentrada','preacher-curl',1,'آرنج روی داخل ران.'],
+ ['db','جلو بازو عنکبوتی','Spider Curl','Rosca spider','preacher-curl',1,'سینه روی میز شیب‌دار و بازو آویزان؛ تنش در انقباض کامل.'],
+ ['bd','جلو بازو با کش','Band Curl','Rosca com elástico','barbell-curl',0,''],
+ ['kb','جلو بازو کتل‌بل','Kettlebell Curl','Rosca com kettlebell','barbell-curl',0,'']]},
+hammer:{fa:'چکشی و دست‌برعکس',ex:['hammer-curl','reverse-curl'],a:[
+ ['cb','جلو بازو چکشی با طناب','Rope Hammer Curl','Rosca martelo na corda','hammer-curl',0,''],
+ ['db','جلو بازو چکشی ضربدری','Cross-Body Hammer Curl','Rosca martelo cruzada','hammer-curl',0,''],
+ ['bb','جلو بازو چکشی با هالتر سوئیسی','Swiss Bar Hammer Curl','Rosca martelo com barra romana','hammer-curl',0,''],
+ ['bb','جلو بازو برعکس EZ','EZ-Bar Reverse Curl','Rosca inversa com barra W','reverse-curl',0,''],
+ ['cb','جلو بازو برعکس سیم‌کش','Cable Reverse Curl','Rosca inversa no cabo','reverse-curl',0,'']]},
+tri:{fa:'پشت بازو',ex:['triceps-pushdown','skull-crusher','overhead-extension'],a:[
+ ['cb','پشت بازو سیم‌کش با طناب','Rope Pushdown','Tríceps corda','triceps-pushdown',0,'در پایین طناب را از هم باز کنید.'],
+ ['cb','پشت بازو سیم‌کش از پشت سر','Overhead Cable Triceps Extension','Tríceps francês no cabo','overhead-extension',0,'',[{k:'tower',x:30},{k:'cable',fr:[36,320],to:'wn'},{k:'grip',sd:'n'}]],
+ ['mc','پشت بازو دستگاه','Triceps Extension Machine','Tríceps na máquina','triceps-pushdown',1,''],
+ ['db','پشت بازو دمبل خوابیده','Dumbbell Skull Crusher','Tríceps testa com halteres','skull-crusher',0,''],
+ ['bb','پرس سینه دست جمع','Close-Grip Bench Press','Supino fechado','bench-press',0,'دست‌ها به اندازه شانه؛ سه‌سر بیشترین سهم را دارد.'],
+ ['db','کیک‌بک پشت بازو دمبل','Dumbbell Triceps Kickback','Tríceps coice com halter','triceps-pushdown',1,'تنه خم و بازو موازی زمین.'],
+ ['bw','دیپ پشت بازو روی نیمکت','Bench Dip','Mergulho no banco','chest-dip',1,'تنه عمود نگه دارید.'],
+ ['bw','شنا دست جمع (الماسی)','Diamond Push-up','Flexão diamante','push-up',0,''],
+ ['bd','پشت بازو با کش','Band Pushdown','Tríceps com elástico','triceps-pushdown',0,'']]},
+wrist:{fa:'ساعد و مچ',ex:['wrist-curl'],a:[
+ ['db','مچ دست دمبل','Dumbbell Wrist Curl','Rosca de punho com halteres',0,0,''],
+ ['cb','مچ دست سیم‌کش','Cable Wrist Curl','Rosca de punho no cabo',0,0,''],
+ ['bb','مچ دست برعکس هالتر','Reverse Wrist Curl','Rosca de punho inversa',0,1,'کف دست رو به پایین؛ بازکننده‌های مچ.'],
+ ['mc','رول مچ','Wrist Roller','Rolo de punho',0,1,''],
+ ['db','راه رفتن کشاورز','Farmer\'s Walk','Caminhada do fazendeiro','db-shrug',1,'دمبل سنگین در دست و راه رفتن؛ قدرت گرفتن.'],
+ ['bw','آویزان ماندن از بارفیکس','Dead Hang','Suspensão na barra','pull-up',1,'']]},
+crunch:{fa:'کرانچ',ex:['crunch','cable-crunch'],a:[
+ ['mc','کرانچ دستگاه','Ab Crunch Machine','Abdominal na máquina','cable-crunch',1,''],
+ ['wp','کرانچ با صفحه وزنه','Weighted Crunch','Abdominal com anilha','crunch',0,'',[{k:'plate',at:'hc'}]],
+ ['bw','دراز و نشست کامل','Sit-up','Abdominal completo (sit-up)','crunch',1,'خم‌کننده‌های لگن هم درگیر می‌شوند.'],
+ ['bw','دراز و نشست روی میز شیب‌دار','Decline Sit-up','Abdominal declinado','crunch',1,''],
+ ['bw','کرانچ روی توپ','Stability Ball Crunch','Abdominal na bola suíça','crunch',1,'دامنه بیشتر چون کمر روی توپ به عقب هم می‌رود.'],
+ ['bd','کرانچ با کش','Band Crunch','Abdominal com elástico','cable-crunch',0,'']]},
+legraise:{fa:'زیرشکم',ex:['hanging-leg-raise','lying-leg-raise'],a:[
+ ['bw','زانو بالا آویزان','Hanging Knee Raise','Elevação de joelhos na barra','hanging-leg-raise',0,'نسخه آسان‌تر با زانوی خم.'],
+ ['mc','زیرشکم صندلی رومی','Captain\'s Chair Knee Raise','Elevação de joelhos na cadeira romana','hanging-leg-raise',1,'ساعد روی پد؛ تاب نخوردن راحت‌تر است.'],
+ ['bw','کرانچ معکوس','Reverse Crunch','Abdominal reverso','lying-leg-raise',1,'لگن را از زمین بلند کنید؛ راست شکمی پایینی بیشتر.'],
+ ['bw','زیرشکم روی میز شیب‌دار','Incline Bench Leg Raise','Elevação de pernas no banco inclinado','lying-leg-raise',0,''],
+ ['cb','بالا آوردن زانو با سیم‌کش','Cable Knee Raise','Elevação de joelhos no cabo','lying-leg-raise',1,'']]},
+antiext:{fa:'ضد اکستنشن (پلانک)',ex:['plank','ab-wheel'],a:[
+ ['bb','رول‌اوت با هالتر','Barbell Rollout','Rollout com barra','ab-wheel',0,''],
+ ['bw','رول‌اوت با توپ','Stability Ball Rollout','Rollout na bola suíça','ab-wheel',1,''],
+ ['bw','پلانک دست صاف','High Plank','Prancha alta','push-up',1,''],
+ ['bw','دد باگ','Dead Bug','Dead bug','lying-leg-raise',1,'کمر چسبیده به زمین؛ دست و پای مخالف آرام پایین.'],
+ ['wp','پلانک با صفحه وزنه','Weighted Plank','Prancha com anilha','plank',0,'صفحه روی کمر توسط یار.']]},
+rotation:{fa:'چرخش و ضد چرخش',ex:['russian-twist','woodchopper'],a:[
+ ['cb','پالوف پرس','Pallof Press','Pallof press (antirrotação)','woodchopper',1,'سیم‌کش از پهلو؛ دست‌ها را صاف جلو ببرید و نگذارید تنه بچرخد.'],
+ ['cb','هیزم‌شکن از پایین به بالا','Low-to-High Woodchopper','Lenhador de baixo para cima','woodchopper',1,''],
+ ['mc','دستگاه چرخش تنه','Rotary Torso Machine','Máquina de rotação de tronco','russian-twist',1,''],
+ ['kb','روسی توییست کتل‌بل','Kettlebell Russian Twist','Rotação russa com kettlebell','russian-twist',0,'',[{k:'kb',at:'hc'}]],
+ ['db','روسی توییست دمبل','Dumbbell Russian Twist','Rotação russa com halter','russian-twist',0,'',[{k:'dbv',at:'hc'}]],
+ ['bd','هیزم‌شکن با کش','Band Woodchopper','Lenhador com elástico','woodchopper',0,''],
+ ['bb','چرخش لندماین','Landmine Rotation','Rotação landmine','woodchopper',1,'']]},
+sidebend:{fa:'خم جانبی',ex:['side-bend'],a:[
+ ['cb','پهلو سیم‌کش','Cable Side Bend','Flexão lateral no cabo',0,0,'',[{k:'tower',x:376},{k:'cable',fr:[382,320],to:'hR'},{k:'grip',sd:'R'}]],
+ ['kb','پهلو کتل‌بل','Kettlebell Side Bend','Flexão lateral com kettlebell',0,0,'',[{k:'kb',at:'hR'}]],
+ ['bw','پلانک پهلو','Side Plank','Prancha lateral',0,1,''],
+ ['mc','پهلو روی میز رومی','Roman Chair Side Bend','Flexão lateral no banco romano',0,1,'']]}
+};
+const FREE=['bar','db','dbv','plate','kb','wheel','grip'];
+function eqProps(b,eq){
+  const pr=b.pr||[],sd=b.v==='s',isF=o=>FREE.includes(o.k)&&o.pl!==0,f=pr.find(isF),at=f&&f.at||(sd?'wn':'wc');
+  const keep=pr.filter(o=>!isF(o)),noC=keep.filter(o=>o.k!=='cable'&&o.k!=='tower'),hasC=pr.some(o=>o.k==='cable');
+  const H=sd?'nf':'RL';
+  switch(eq){
+    case'bb':return[...keep,{k:'bar',at,r:20,w:220}];
+    case'sm':return[...noC,{k:'smith',at},{k:'bar',at,r:20,w:220}];
+    case'db':return[...keep,{k:'db',sd:H}];
+    case'kb':return[...keep,{k:'kb',sd:H}];
+    case'wp':return[...keep,{k:'plate',at:sd?'wc':'hc'}];
+    case'bw':return noC;
+    case'bd':return[...noC,{k:'band',fr:sd?'an':'aR',to:sd?'hn':'hR'},...(sd?[]:[{k:'band',fr:'aL',to:'hL'}])];
+    case'cb':return hasC?[...keep,{k:'grip',sd:sd?'n':'RL'}]:[...keep,{k:'tower',x:sd?352:376},{k:'cable',fr:[sd?358:382,300],to:sd?'hn':'hR'},{k:'grip',sd:sd?'n':'R'}];
+    default:return[...noC,{k:'stack',x:sd?34:372},{k:'grip',sd:sd?'n':'RL'}];
+  }
+}
+const FAMOF={},ALT={};
+for(const [fk,F] of Object.entries(FAM)){
+  for(const id of F.ex)FAMOF[id]=fk;
+  F.items=[...F.ex.map(id=>EXi[id]),...F.a.map((a,i)=>{const [eq,f,en,pt,base,ap,note,pr]=a,b=EXi[base||F.ex[0]];
+    const v=Object.assign({},b,{id:`alt-${fk}-${i+1}`,n:[f,en,pt],pr:pr||eqProps(b,eq),cue:note||b.cue,alt:{eq,fk,ap,base:b.id}});
+    EXi[v.id]=v;return v})];
+}
+for(const e of EX)e.eq=e.eq||(()=>{const k=(e.pr||[]).map(o=>o.k);return k.includes('cable')?'cb':k.includes('bar')?'bb':k.includes('db')||k.includes('dbv')?'db':k.includes('plate')?'wp':k.some(x=>x==='roller'||x==='sled'||x==='spad')||e.id==='hip-abduction'||e.id==='hip-adduction'||e.id==='reverse-pec-deck'?'mc':'bw'})();
 
 /* ---------- drawing ---------- */
 const VT={s:'S',f:'F',b:'B'};
@@ -575,6 +863,11 @@ function prop(R,o,layer){
       else out.push(seg([h[0]-13,h[1]],[h[0]+13,h[1]],4,ST)+seg([h[0]-15,h[1]],[h[0]-9,h[1]],14,K)+seg([h[0]+9,h[1]],[h[0]+15,h[1]],14,K))}
     return out.join('')}
   if(o.k==='grip'){if(layer!==1)return'';return o.sd.split('').map(s=>{const h=P['h'+s];return seg([h[0],h[1]-12],[h[0],h[1]+12],5,ST)}).join('')}
+  if(o.k==='kb'){const pts=o.at?[P[o.at]]:o.sd.split('').filter(s=>(s==='f'?0:1)===layer).map(s=>P['h'+s]);if(o.at&&layer!==1)return'';
+    return pts.map(h=>`<path d="M${n2(h[0]-7)} ${n2(h[1]+3)}Q${n2(h[0])} ${n2(h[1]-12)} ${n2(h[0]+7)} ${n2(h[1]+3)}" fill="none" stroke="${K}" stroke-width="4"/>`+circ([h[0],h[1]+13],11,K,'stroke="#3b4690" stroke-width="2"')).join('')}
+  if(o.k==='band'){if(layer!==1)return'';const a=P[o.fr],h=P[o.to];return `<path d="M${n2(a[0])} ${n2(a[1]+4)}Q${n2((a[0]+h[0])/2+10)} ${n2((a[1]+h[1])/2)} ${n2(h[0])} ${n2(h[1])}" fill="none" stroke="#ff7ac8" stroke-width="3.5" stroke-linecap="round"/>`}
+  if(o.k==='smith'){if(layer!==0)return'';const h=P[o.at];const xs=R.v==='s'?[h[0]-4]:[h[0]-128,h[0]+128];return xs.map(x=>`<rect x="${n2(x-4)}" y="-60" width="8" height="${FL+60}" fill="#9aa4e0" opacity=".55"/>`).join('')+`<rect x="${n2(xs[0]-14)}" y="-62" width="${n2(xs[xs.length-1]-xs[0]+28)}" height="10" fill="#0d1238"/>`}
+  if(o.k==='stack'){if(layer!==0)return'';let s=`<rect x="${o.x-22}" y="40" width="44" height="${FL-40}" rx="5" fill="#0d1238"/>`;for(let i=0;i<9;i++)s+=`<rect x="${o.x-15}" y="${FL-110+i*11}" width="30" height="8" rx="2" fill="#2b357a"/>`;return s+`<rect x="${o.x-3}" y="52" width="6" height="${FL-170}" fill="#3b4690"/>`}
   if(z!==layer)return'';
   if(o.k==='bar'){const h=P[o.at];if(R.v==='s'){const r=o.r||22;return circ(h,r,K,'stroke="#3b4690" stroke-width="3"')+circ(h,r*.55,'none','stroke="#3b4690" stroke-width="1.5"')+circ(h,3.5,ST)}
     const w=(o.w||300)/2;if(o.pl===0)return seg([h[0]-w,h[1]],[h[0]+w,h[1]],5,ST)+seg([h[0]-w,h[1]-4],[h[0]-w+10,h[1]+8],6,ST)+seg([h[0]+w,h[1]-4],[h[0]+w-10,h[1]+8],6,ST);return seg([h[0]-w,h[1]],[h[0]+w,h[1]],4,ST)+seg([h[0]-w+8,h[1]],[h[0]-w+20,h[1]],34,K)+seg([h[0]+w-20,h[1]],[h[0]+w-8,h[1]],34,K)}
@@ -677,9 +970,24 @@ function showEx(ex,fromHash){cur=ex;T=reduce?1.6:0;lastRep=-1;
   $('tm').textContent='عضله هدف: '+ex.m.map(m=>MU[m][0]).join(' + ');$('tp').textContent=ex.pt;
   $('sc').innerHTML=ex.s.length?ex.s.map(m=>`<span class="chip">${esc(MU[m][0])}</span>`).join(''):'<span class="empty">ندارد؛ حرکت جداکننده است.</span>';
   $('cu').textContent=ex.cue;
+  const fk=ex.alt?ex.alt.fk:FAMOF[ex.id];
+  if(ex.alt){$('vb').hidden=false;$('vb').textContent='معادل '+EQ[ex.alt.eq][0]+' برای «'+EXi[ex.alt.base].n[0]+'»'+(ex.alt.ap?' · انیمیشنِ الگوی حرکتی مشابه':'')}else $('vb').hidden=true;
+  if(fk!==altFam){altFam=fk;altEq='all'}
+  renderAlt();
   if(!fromHash&&location.hash!=='#'+ex.id)history.replaceState(null,'','#'+ex.id);
   document.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-current',c.dataset.id===ex.id));
   render()}
+let altFam=null,altEq='all';
+function eqOf(e){return e.alt?e.alt.eq:e.eq}
+function renderAlt(){const F=FAM[altFam];
+  if(!F){$('altb').hidden=true;$('alt').hidden=true;return}
+  $('altb').hidden=false;$('altt').textContent='حرکات جایگزین و معادل ('+fa(F.items.length)+')';
+  $('alth').textContent='همه حرکات هم‌خانواده «'+F.fa+'» با هر نوع تجهیزات باشگاه. روی هر کدام بزنید تا انیمیشنش پخش شود.';
+  const eqs=[...new Set(F.items.map(eqOf))];
+  $('eqs').innerHTML=[['all','همه'],...eqs.map(k=>[k,EQ[k][0]])].map(([k,t])=>`<button type="button" data-eq="${k}" aria-pressed="${k===altEq}">${t}${k==='all'?'':' <span class="lt">('+fa(F.items.filter(e=>eqOf(e)===k).length)+')</span>'}</button>`).join('');
+  const L=F.items.filter(e=>altEq==='all'||eqOf(e)===altEq);
+  $('al').innerHTML=L.map(e=>{const sc=scene(e,1,{});const vb=sc.vb,h=vb[2]*.75;
+    return `<button type="button" class="ai" data-id="${e.id}" aria-current="${e.id===cur.id}"><svg viewBox="${vb[0]} ${n2(vb[1]+vb[3]-h-10)} ${vb[2]} ${n2(h)}" aria-hidden="true">${sc.svg}</svg><span><span class="tag${e.alt?'':' in'}">${EQ[eqOf(e)][0]}${e.alt?'':' · حرکت اصلی'}</span><b>${e.n[0]}</b><small class="lt">${e.n[1]}</small><small class="lt">${e.n[2]}</small></span></button>`}).join('')}
 function mapSvg(v){const R=solve({A:[14,10],L:[4,0],y:170},v),body=draw(R,{map:1,cat,sel,c:0,fig:'var(--map)',fig2:'var(--map)'});
   return `<svg viewBox="100 0 200 340" role="img" aria-label="${v==='f'?'نمای جلو':'نمای پشت'}">${body}</svg>`}
 function renderMap(){$('map').innerHTML=`<figure>${mapSvg('f')}<figcaption>جلو</figcaption></figure><figure>${mapSvg('b')}<figcaption>پشت</figcaption></figure>`}
@@ -690,7 +998,7 @@ function renderMus(){const c=CAT.find(c=>c[0]===cat);
 function thumb(ex){const sc=scene(ex,ex.th??1,{});const vb=sc.vb,h=vb[2]*.75,y=vb[1]+vb[3]-h;return `<svg viewBox="${vb[0]} ${n2(Math.min(y,vb[1]+(vb[3]-h)/2))} ${vb[2]} ${n2(h)}" aria-hidden="true">${sc.svg}</svg>`}
 function card(ex){return `<button type="button" class="card" data-id="${ex.id}" aria-current="${ex.id===cur.id}">${thumb(ex)}<div><b>${ex.n[0]}</b><small class="lt">${ex.n[1]}</small><small class="lt">${ex.n[2]}</small></div></button>`}
 function renderList(){const q=$('q').value.trim().toLowerCase();let L;
-  if(q)L=EX.filter(e=>e.n.join(' ').toLowerCase().includes(q)||e.m.concat(e.s).some(m=>MU[m].slice(0,3).join(' ').toLowerCase().includes(q)));
+  if(q)L=[...EX,...Object.values(FAM).flatMap(F=>F.items.filter(e=>e.alt))].filter(e=>e.n.join(' ').toLowerCase().includes(q)||e.m.concat(e.s).some(m=>MU[m].slice(0,3).join(' ').toLowerCase().includes(q)));
   else L=MCAT[sel]||[];
   $('ls').innerHTML=L.length?L.map(card).join(''):'<p class="empty">حرکتی پیدا نشد.</p>'}
 function pick(m){sel=m;cat=catOf[m];renderCats();renderMap();renderMus();$('q').value='';renderList()}
@@ -699,9 +1007,12 @@ $('mus').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pick(b.dataset.m)});
 $('ls').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;showEx(EXi[b.dataset.id]);if(innerWidth<920)$('play').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 $('q').addEventListener('input',renderList);
+$('altb').addEventListener('click',()=>{const o=$('alt').hidden;$('alt').hidden=!o;$('altb').setAttribute('aria-expanded',o)});
+$('eqs').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;altEq=b.dataset.eq;renderAlt()});
+$('al').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;showEx(EXi[b.dataset.id]);$('play').querySelector('.stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
 $('pp').addEventListener('click',()=>setPlay(!playing));
 document.querySelectorAll('[name=spd]').forEach(r=>r.addEventListener('change',()=>speed=+r.value));
-const step=d=>{const L=(MCAT[sel]&&MCAT[sel].includes(cur))?MCAT[sel]:EX;const i=L.indexOf(cur);showEx(L[(i+d+L.length)%L.length])};
+const step=d=>{const L=cur.alt?FAM[cur.alt.fk].items:(MCAT[sel]&&MCAT[sel].includes(cur))?MCAT[sel]:EX;const i=L.indexOf(cur);showEx(L[(i+d+L.length)%L.length])};
 $('prv').addEventListener('click',()=>step(-1));$('nxt').addEventListener('click',()=>step(1));
 function fromHash(){const id=location.hash.slice(1),ex=EXi[id];if(ex){pick(ex.m.find(m=>catOf[m])||ex.m[0]);showEx(ex,1);return 1}return 0}
 addEventListener('hashchange',fromHash);
@@ -709,7 +1020,7 @@ renderCats();renderMap();renderMus();renderList();
 if(!fromHash())showEx(EX[0]);
 setPlay(playing);
 requestAnimationFrame(frame);
-window.ATLAS={EX,MU,scene,solve};
+window.ATLAS={EX,MU,scene,solve,FAM,EXi};
 }
 </script>
 </body>
