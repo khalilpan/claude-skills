@@ -8,85 +8,78 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#0d0f1d);--ink:light-dark(#151830,#ecebf4);--mute:light-dark(#585b73,#a9abc4);--card:light-dark(#fff,#161930);--line:light-dark(#dddce4,#272b48);--stage:light-dark(#2a3fd4,#1b2896);--stage2:light-dark(#1b2aa3,#0f1764);--hot:#ff4b3a;--warm:#ffbe3d;--fig:#f5f0e8;--fig2:#bdb8b2;--map:light-dark(#d9d6cf,#2c3150);--map2:light-dark(#c9c5bd,#3a4066)}
+:root{color-scheme:light dark;--bg:light-dark(#eef0f7,#0b0d1a);--ink:light-dark(#141733,#ecebf4);--mute:light-dark(#5a5d78,#a3a6c2);--card:light-dark(#fff,#151830);--card2:light-dark(#f6f7fc,#1b1f3b);--line:light-dark(#dfe1ec,#262a48);--stage:light-dark(#2a3fd4,#1b2896);--stage2:light-dark(#1b2aa3,#0f1764);--hot:#ff4b3a;--warm:#ffbe3d;--blue:light-dark(#2a3fd4,#8f9dff);--hotbg:light-dark(#fff0ee,#2c1416);--warmbg:light-dark(#fff7e3,#2a2414);--bluebg:light-dark(#eef0ff,#181d45);--map:light-dark(#d9dbe6,#2c3150);--map2:light-dark(#c4c7d6,#3a4066);--fig:#f5f0e8;--fig2:#bdb8b2;--sh:0 1px 2px light-dark(#14173314,#0006),0 10px 30px -18px light-dark(#14173340,#000c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-header.band{background:var(--stage);color:#fff;padding-bottom:clamp(18px,2.5vw,30px)}
-header .in,main{max-width:1240px;margin:0 auto}
-header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
-header p{margin:0;max-width:68ch;color:#dfe3ff}
-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}}
-#play{position:sticky;top:12px}
-@media(max-width:920px){#play{position:static}}
-.stage{position:relative;background:linear-gradient(170deg,var(--stage),var(--stage2));border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -22px #0b1250}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.lt{direction:ltr;unicode-bidi:isolate}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+button:hover{border-color:light-dark(#b9bdd6,#3d4370)}
+button:focus-visible,input:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+
+/* header */
+header.band{background:linear-gradient(160deg,var(--stage),var(--stage2));color:#fff;padding-block:clamp(22px,3.5vw,44px) clamp(54px,6vw,80px)}
+header .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+@media(max-width:820px){header .in{grid-template-columns:minmax(0,1fr)}}
+header h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:60ch;color:#dfe3ff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stats div{background:#ffffff14;border:1px solid #ffffff24;border-radius:14px;padding:10px 12px;line-height:1.25}
+.stats b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800}
+.stats span{font-size:13px;color:#d3d8ff}
+.how{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:#e6e9ff}
+.how span{display:inline-flex;align-items:center;gap:8px;background:#0c135066;border-radius:99px;padding:4px 12px 4px 6px}
+.how i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hot);font-style:normal}
+.how i svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.how em{font-style:normal;opacity:.6}
+
+/* layout */
+main{max-width:1240px;margin:-44px auto 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;position:relative}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}}
+main>section{display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.ph{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.ph .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bluebg);color:var(--blue)}
+.ph .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ph h2{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+.ph small{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.ph .ct{margin-inline-start:auto;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+
+/* player */
+.player{padding:0;overflow:hidden}
+.stage{position:relative;background:radial-gradient(120% 80% at 50% 10%,#ffffff1f,transparent 60%),linear-gradient(170deg,var(--stage),var(--stage2))}
 .stage svg{display:block;width:100%;height:auto;aspect-ratio:400/360}
-.hud{position:absolute;inset:10px 12px auto 12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:#fff;font-size:14px}
+.hud{position:absolute;inset:12px 14px auto 14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:#fff;font-size:14px}
 .pill{background:#0c1350cc;border:1px solid #ffffff2a;border-radius:99px;padding:3px 12px;white-space:nowrap}
 .pill b{color:var(--warm);font-weight:600}
-.meter{position:absolute;inset:auto 14px 12px 14px;display:flex;align-items:center;gap:10px;color:#e6e9ff;font-size:13px;pointer-events:none}
+.meter{position:absolute;inset:auto 16px 14px 16px;display:flex;align-items:center;gap:10px;color:#e6e9ff;font-size:13px;pointer-events:none}
 .meter i{flex:1;height:6px;border-radius:9px;background:#ffffff26;overflow:hidden}
 .meter i s{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--warm),var(--hot));text-decoration:none}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
-button,.seg label{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
-button:focus-visible,input:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
-#pp{background:var(--ink);color:var(--bg);border-color:var(--ink);display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:var(--card2);border-top:1px solid var(--line)}
+#pp{background:var(--hot);color:#fff;border-color:var(--hot);display:inline-flex;align-items:center;gap:8px;font-weight:600;padding-inline:18px}
 #pp svg{width:16px;height:16px;fill:currentColor}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.seg label{border:0;border-radius:0;padding:0;display:flex}
+.seg label{display:flex;cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:flex;align-items:center;padding:0 12px;min-height:44px}
-.seg input:checked+span{background:var(--hot);color:#fff}
+.seg span{display:flex;align-items:center;padding:0 12px;min-height:42px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
 .tog{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:44px;padding:0 6px;cursor:pointer}
 .tog input{width:18px;height:18px;accent-color:var(--hot)}
 .nav{display:inline-flex;gap:6px;margin-inline-start:auto}.nav button{width:44px;padding:0;display:grid;place-items:center}.nav svg{width:16px;height:16px}
-@media(max-width:600px){header p{font-size:15px;line-height:1.55}header h1{font-size:30px}}
-.names h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:14px 0 6px;font-weight:800}
-.names p{margin:2px 0;font-size:17px;display:flex;gap:10px;align-items:baseline}
-.names p small{font-size:13px;color:var(--mute);min-width:3.6em}
-.tgt{margin-top:16px;display:grid;gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.box h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
-.box p{margin:0;color:var(--ink)}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--hot);flex:none;box-shadow:0 0 0 4px #ff4b3a33}
-.dot.w{background:var(--warm);box-shadow:0 0 0 4px #ffbe3d33}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:14px;border-radius:99px;padding:2px 10px;background:light-dark(#fff3d6,#3a3016);border:1px solid light-dark(#f3d48c,#6b5622)}
-.lt{direction:ltr;unicode-bidi:isolate}
-.cats{display:flex;flex-wrap:wrap;gap:6px}
-.cats button{border-radius:99px;padding:4px 16px}
-.cats button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
-.map{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 6px 4px}
-.map figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
-.map svg{width:100%;height:auto;display:block;aspect-ratio:200/340}
-.map [data-m]{cursor:pointer}
-.hint{font-size:14px;color:var(--mute);margin:4px 2px 10px}
-.mus{display:flex;flex-wrap:wrap;gap:6px}
-.mus button{font-size:15px;padding:4px 12px;border-radius:12px;text-align:start;line-height:1.3}
-.mus button small{display:block;font-size:13px;color:var(--mute)}
-.mus button[aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
-.minfo{margin:14px 0 10px}
-.minfo h3{font-size:22px;margin:0;line-height:1.2}
-.minfo .lt{color:var(--mute);font-size:14px;margin:2px 0 6px}
-.minfo p{margin:0}
-#q{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;margin:14px 0 10px}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{display:block;padding:0;text-align:start;overflow:hidden;border-radius:14px;background:var(--card)}
-.card[aria-current=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
-.card svg{display:block;width:100%;height:auto;aspect-ratio:400/300;background:linear-gradient(170deg,var(--stage),var(--stage2))}
-.card div{padding:8px 10px 10px;font-size:15px;line-height:1.35}
-.card b{display:block;font-weight:600}
-.card small{display:block;color:var(--mute);font-size:13px}
-.empty{color:var(--mute)}
+
+/* names */
+.names h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px;font-weight:800}
+.langs{display:grid;gap:6px}
+.langs p{margin:0;display:flex;gap:10px;align-items:center;font-size:17px;background:var(--card2);border-radius:12px;padding:6px 10px}
+.langs p small{flex:none;font-size:12px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:1px 7px;background:var(--ink);color:var(--bg);direction:ltr}
 .altbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-#altb{display:inline-flex;align-items:center;gap:8px;background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+#altb{display:inline-flex;align-items:center;gap:8px;background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b0d1a);font-weight:600}
 #altb svg{width:18px;height:18px}
 #altb[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.vb{font-size:14px;border-radius:99px;padding:4px 12px;background:light-dark(#ffe3df,#3b1714);color:light-dark(#9b1d12,#ffb3aa)}
-.alt{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.vb{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--hotbg);color:light-dark(#9b1d12,#ffb3aa)}
+.alt{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
 .alt .hint{margin:0 0 8px}
 .eqs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .eqs button{font-size:14px;border-radius:99px;padding:2px 12px;min-height:40px}
@@ -96,12 +89,68 @@ button:focus-visible,input:focus-visible,.seg input:focus-visible+span{outline:3
 .ai svg{width:76px;height:57px;border-radius:8px;background:linear-gradient(170deg,var(--stage),var(--stage2));display:block}
 .ai b{display:block;font-size:15px;font-weight:600}
 .ai small{display:block;font-size:13px;color:var(--mute)}
-.ai .tag{display:inline-block;font-size:13px;border-radius:6px;padding:0 6px;margin-bottom:2px;background:light-dark(#e8ebff,#232a5c);color:light-dark(#2a3fd4,#b9c3ff)}
-.ai .tag.in{background:light-dark(#fff3d6,#3a3016);color:light-dark(#7a5300,#ffd27a)}
-.ai[aria-current=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
+.ai .tag{display:inline-block;font-size:13px;border-radius:6px;padding:0 6px;margin-bottom:2px;background:var(--bluebg);color:var(--blue)}
+.ai .tag.in{background:var(--warmbg);color:light-dark(#7a5300,#ffd27a)}
+.ai[aria-current=true],.card[aria-current=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
 
-footer.band{color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* info cards */
+.tgt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.tgt{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:18px;padding:14px 16px;border:1px solid transparent}
+.box.t{grid-column:1/-1;background:var(--hotbg);border-color:light-dark(#ffd2cc,#4a2024)}
+.box.s{background:var(--warmbg);border-color:light-dark(#f6e1a8,#433815)}
+.box.c{background:var(--bluebg);border-color:light-dark(#d5dafc,#2a3170)}
+.box h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:10px;line-height:1.3}
+.box h3 .bi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:#fff}
+.box h3 .bi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t .bi{background:var(--hot)}.s .bi{background:#e9a514}.c .bi{background:var(--blue);color:light-dark(#fff,#0b0d1a)}
+.box.t h3{font-size:18px}
+.box p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border-radius:99px;padding:2px 10px;background:var(--card);border:1px solid light-dark(#f3d48c,#6b5622)}
+
+/* browse */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cats button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:center;text-align:start;padding:6px 10px 6px 6px;border-radius:14px;background:var(--card2);line-height:1.25}
+.cats button svg{width:38px;height:56px;display:block}
+.cats b{display:block;font-size:15px;font-weight:700}
+.cats small{display:block;font-size:12px;color:var(--mute)}
+.cats button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cats button[aria-pressed=true] small{color:inherit;opacity:.7}
+@media(max-width:420px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:radial-gradient(80% 60% at 50% 40%,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:8px 6px 4px}
+.map figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.map svg{width:100%;height:auto;display:block;aspect-ratio:200/340}
+.map [data-m]{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 2px 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--hot)}.legend i.w{background:var(--warm)}.legend i.n{background:var(--map)}
+.hint{font-size:14px;color:var(--mute)}
+.mus{display:flex;flex-wrap:wrap;gap:6px}
+.mus button{font-size:15px;padding:5px 12px;border-radius:12px;text-align:start;line-height:1.3;display:flex;align-items:center;gap:8px}
+.mus button small{display:block;font-size:12px;color:var(--mute)}
+.mus button em{font-style:normal;font-size:12px;font-weight:700;min-width:22px;text-align:center;border-radius:99px;padding:0 6px;background:var(--card2)}
+.mus button[aria-pressed=true]{border-color:var(--hot);background:var(--hotbg);box-shadow:inset 0 0 0 1px var(--hot)}
+.mus button[aria-pressed=true] em{background:var(--hot);color:#fff}
+.minfo{margin-top:12px;background:var(--card2);border-radius:14px;padding:12px 14px}
+.minfo h3{font-size:20px;margin:0;line-height:1.2;display:flex;align-items:center;gap:8px}
+.minfo h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px #ff4b3a33}
+.minfo .lt{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.minfo p{margin:0;font-size:15px}
+.sbox{position:relative;margin-bottom:12px}
+.sbox svg{position:absolute;inset-inline-start:14px;top:50%;translate:0 -50%;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2}
+#q{width:100%;font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:6px 14px;padding-inline-start:42px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{display:block;padding:0;text-align:start;overflow:hidden;border-radius:14px;background:var(--card)}
+.card:hover{transform:translateY(-2px)}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:400/300;background:linear-gradient(170deg,var(--stage),var(--stage2))}
+.card div{padding:8px 10px 10px;font-size:15px;line-height:1.35}
+.card b{display:block;font-weight:600}
+.card small{display:block;color:var(--mute);font-size:13px}
+.empty{color:var(--mute)}
+footer.band{color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto;padding-block:24px 32px}
+@media(max-width:600px){header p{font-size:15px;line-height:1.55}header h1{font-size:30px}.stats{gap:6px}.stats div{padding:8px;border-radius:12px}.stats b{font-size:20px}.stats span{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.how{font-size:13px;gap:6px}.how em{display:none}.how span{padding:3px 10px 3px 4px}.how i{width:20px;height:20px}.panel{padding:14px;border-radius:18px}.player{padding:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -112,54 +161,75 @@ footer.band{color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
 </defs></svg>
 
 <header class="band"><div class="in">
+<div>
 <h1>اطلس حرکات باشگاه</h1>
-<p>هر حرکت با انیمیشن نمایش داده می‌شود و عضله هدف هنگام انقباض روشن و حجیم می‌شود. اسم حرکت‌ها به فارسی، انگلیسی و پرتغالی برزیلی است. ناحیه بدن را انتخاب کنید، روی عضله بزنید و حرکت را ببینید.</p>
+<p>هر حرکت با انیمیشن پخش می‌شود و عضله هدف هنگام انقباض روشن و حجیم می‌شود. اسم حرکت‌ها به فارسی، انگلیسی و پرتغالی برزیلی آمده است.</p>
+</div>
+<div class="stats"><div><b id="k1">۵۵</b><span>حرکت اصلی</span></div><div><b id="k2">۲۳</b><span>عضله</span></div><div><b id="k3">۲۰۴</b><span>حرکت معادل</span></div><div><b id="k4">۱۰</b><span>نوع تجهیزات</span></div></div>
+<div class="how" aria-label="راهنما"><span><i><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2"/></svg></i>ناحیه بدن را انتخاب کنید</span><em>←</em><span><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/></svg></i>روی عضله بزنید</span><em>←</em><span><i><svg viewBox="0 0 16 16"><path d="M5 3l7 5-7 5z"/></svg></i>حرکت را ببینید</span></div>
 </div></header>
 
 <main class="band">
 <section id="play" aria-label="نمایش حرکت">
-  <div class="stage">
-    <svg id="st" viewBox="0 0 400 360" role="img" aria-label="انیمیشن حرکت"></svg>
-    <div class="hud"><span class="pill" id="ph">—</span><span class="pill" id="rep">تکرار ۰</span></div>
-    <div class="meter"><span>شدت انقباض</span><i><s id="mt"></s></i></div>
-  </div>
-  <div class="ctrl">
-    <button id="pp" type="button"><svg viewBox="0 0 16 16" id="ppi"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>توقف</span></button>
-    <div class="seg" role="radiogroup" aria-label="سرعت">
-      <label><input type="radio" name="spd" id="s05" value=".5"><span class="lt">۰٫۵×</span></label>
-      <label><input type="radio" name="spd" id="s1" value="1" checked><span class="lt">۱×</span></label>
-      <label><input type="radio" name="spd" id="s15" value="1.6"><span class="lt">۱٫۶×</span></label>
+  <div class="panel player">
+    <div class="stage">
+      <svg id="st" viewBox="0 0 400 360" role="img" aria-label="انیمیشن حرکت"></svg>
+      <div class="hud"><span class="pill" id="ph">—</span><span class="pill" id="rep">تکرار ۰</span></div>
+      <div class="meter"><span>شدت انقباض</span><i><s id="mt"></s></i></div>
     </div>
-    <label class="tog"><input type="checkbox" id="syn" checked>عضلات کمکی</label>
-    <label class="tog"><input type="checkbox" id="trl" checked>مسیر حرکت</label>
-    <span class="nav"><button id="prv" type="button" aria-label="حرکت قبلی" title="حرکت قبلی"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="nxt" type="button" aria-label="حرکت بعدی" title="حرکت بعدی"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span>
+    <div class="ctrl">
+      <button id="pp" type="button"><svg viewBox="0 0 16 16" id="ppi"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span>توقف</span></button>
+      <div class="seg" role="radiogroup" aria-label="سرعت">
+        <label><input type="radio" name="spd" id="s05" value=".5"><span class="lt">۰٫۵×</span></label>
+        <label><input type="radio" name="spd" id="s1" value="1" checked><span class="lt">۱×</span></label>
+        <label><input type="radio" name="spd" id="s15" value="1.6"><span class="lt">۱٫۶×</span></label>
+      </div>
+      <label class="tog"><input type="checkbox" id="syn" checked>عضلات کمکی</label>
+      <label class="tog"><input type="checkbox" id="trl" checked>مسیر حرکت</label>
+      <span class="nav"><button id="prv" type="button" aria-label="حرکت قبلی" title="حرکت قبلی"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id="nxt" type="button" aria-label="حرکت بعدی" title="حرکت بعدی"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span>
+    </div>
   </div>
-  <div class="names">
+
+  <div class="panel names">
     <h2 id="nfa"></h2>
-    <p><small>English</small><span class="lt" id="nen"></span></p>
-    <p><small>Português</small><span class="lt" id="npt"></span></p>
+    <div class="langs">
+      <p><small>EN</small><span class="lt" id="nen"></span></p>
+      <p><small>PT-BR</small><span class="lt" id="npt"></span></p>
+    </div>
+    <div class="altbar"><button type="button" id="altb" aria-expanded="false" aria-controls="alt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h9M8 1l3 3-3 3M14 12H5M8 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="altt">حرکات جایگزین و معادل</span></button><span class="vb" id="vb" hidden></span></div>
+    <div id="alt" class="alt" hidden>
+      <p class="hint" id="alth"></p>
+      <div class="eqs" id="eqs" role="group" aria-label="فیلتر تجهیزات"></div>
+      <div class="alist" id="al"></div>
+    </div>
   </div>
-  <div class="altbar"><button type="button" id="altb" aria-expanded="false" aria-controls="alt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h9M8 1l3 3-3 3M14 12H5M8 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="altt">حرکات جایگزین و معادل</span></button><span class="vb" id="vb" hidden></span></div>
-  <div id="alt" class="alt" hidden>
-    <p class="hint" id="alth"></p>
-    <div class="eqs" id="eqs" role="group" aria-label="فیلتر تجهیزات"></div>
-    <div class="alist" id="al"></div>
-  </div>
+
   <div class="tgt">
-    <div class="box"><h3><span class="dot"></span><span id="tm"></span></h3><p id="tp"></p></div>
-    <div class="box" id="sb"><h3><span class="dot w"></span>عضلات کمکی</h3><div class="chips" id="sc"></div></div>
-    <div class="box"><h3>نکته اجرا</h3><p id="cu"></p></div>
+    <div class="box t"><h3><span class="bi"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg></span><span id="tm"></span></h3><p id="tp"></p></div>
+    <div class="box s" id="sb"><h3><span class="bi"><svg viewBox="0 0 20 20"><circle cx="7" cy="10" r="3.5"/><circle cx="14" cy="10" r="3.5"/></svg></span>عضلات کمکی</h3><div class="chips" id="sc"></div></div>
+    <div class="box c"><h3><span class="bi"><svg viewBox="0 0 20 20"><path d="M10 3a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9zM8 17h4"/></svg></span>نکته اجرا</h3><p id="cu"></p></div>
   </div>
 </section>
 
 <section id="br" aria-label="دسته‌بندی حرکات">
-  <div class="cats" id="cats"></div>
-  <div class="map" id="map"></div>
-  <p class="hint">روی هر عضله در بدن یا در فهرست زیر بزنید تا حرکت‌های مخصوص آن بیاید.</p>
-  <div class="mus" id="mus"></div>
-  <div class="minfo" id="mi"></div>
-  <input id="q" type="search" placeholder="جستجوی حرکت به فارسی، English یا Português" aria-label="جستجوی حرکت">
-  <div class="list" id="ls"></div>
+  <div class="panel">
+    <div class="ph"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><div><h2>ناحیه بدن</h2><small>یک دسته را انتخاب کنید</small></div></div>
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M6 9h12M12 9v6M12 15l-3 6M12 15l3 6M6 9l-2 6M18 9l2 6"/></svg></span><div><h2>نقشه عضلات</h2><small>روی عضله در بدن یا در فهرست بزنید</small></div></div>
+    <div class="map" id="map"></div>
+    <div class="legend"><span><i></i>عضله انتخاب‌شده</span><span><i class="w"></i>عضلات این ناحیه</span><span><i class="n"></i>سایر عضلات</span></div>
+    <div class="mus" id="mus"></div>
+    <div class="minfo" id="mi"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></span><div><h2 id="lh">حرکت‌ها</h2><small id="ls2">برای دیدن انیمیشن روی کارت بزنید</small></div><span class="ct" id="lc"></span></div>
+    <div class="sbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="q" type="search" placeholder="جستجو به فارسی، English یا Português" aria-label="جستجوی حرکت"></div>
+    <div class="list" id="ls"></div>
+  </div>
 </section>
 </main>
 <footer class="band">انیمیشن‌ها شماتیک‌اند و برای آموزش طراحی شده‌اند؛ فرم دقیق را با مربی چک کنید.</footer>
@@ -991,21 +1061,23 @@ function renderAlt(){const F=FAM[altFam];
 function mapSvg(v){const R=solve({A:[14,10],L:[4,0],y:170},v),body=draw(R,{map:1,cat,sel,c:0,fig:'var(--map)',fig2:'var(--map)'});
   return `<svg viewBox="100 0 200 340" role="img" aria-label="${v==='f'?'نمای جلو':'نمای پشت'}">${body}</svg>`}
 function renderMap(){$('map').innerHTML=`<figure>${mapSvg('f')}<figcaption>جلو</figcaption></figure><figure>${mapSvg('b')}<figcaption>پشت</figcaption></figure>`}
-function renderCats(){$('cats').innerHTML=CAT.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('')}
+function renderCats(){$('cats').innerHTML=CAT.map(c=>{const R=solve({A:[14,10],L:[4,0],y:170},c[0]==='back'?'b':'f'),n=c[4].reduce((a,m)=>a+(MCAT[m]||[]).length,0);
+  return `<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}"><svg viewBox="112 0 176 340" aria-hidden="true">${draw(R,{map:1,cat:c[0],sel:null,c:0,fig:'var(--map)',fig2:'var(--map)'}).replace(/ data-m="[^"]*"/g,'')}</svg><span><b>${c[1]}</b><small>${fa(n)} حرکت</small></span></button>`}).join('')}
 function renderMus(){const c=CAT.find(c=>c[0]===cat);
-  $('mus').innerHTML=c[4].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sel}">${MU[m][0]}<small class="lt">${MU[m][1]}</small></button>`).join('');
+  $('mus').innerHTML=c[4].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===sel}"><span>${MU[m][0]}<small class="lt">${MU[m][1]}</small></span><em>${fa((MCAT[m]||[]).length)}</em></button>`).join('');
   const M=MU[sel];$('mi').innerHTML=`<h3>${M[0]}</h3><div class="lt">${M[1]} · ${M[2]}</div><p>${M[3]}</p>`}
 function thumb(ex){const sc=scene(ex,ex.th??1,{});const vb=sc.vb,h=vb[2]*.75,y=vb[1]+vb[3]-h;return `<svg viewBox="${vb[0]} ${n2(Math.min(y,vb[1]+(vb[3]-h)/2))} ${vb[2]} ${n2(h)}" aria-hidden="true">${sc.svg}</svg>`}
 function card(ex){return `<button type="button" class="card" data-id="${ex.id}" aria-current="${ex.id===cur.id}">${thumb(ex)}<div><b>${ex.n[0]}</b><small class="lt">${ex.n[1]}</small><small class="lt">${ex.n[2]}</small></div></button>`}
 function renderList(){const q=$('q').value.trim().toLowerCase();let L;
   if(q)L=[...EX,...Object.values(FAM).flatMap(F=>F.items.filter(e=>e.alt))].filter(e=>e.n.join(' ').toLowerCase().includes(q)||e.m.concat(e.s).some(m=>MU[m].slice(0,3).join(' ').toLowerCase().includes(q)));
   else L=MCAT[sel]||[];
+  $('lh').textContent=q?'نتیجه جستجو':'حرکت‌های '+MU[sel][0];$('lc').textContent=fa(L.length)+' حرکت';
   $('ls').innerHTML=L.length?L.map(card).join(''):'<p class="empty">حرکتی پیدا نشد.</p>'}
 function pick(m){sel=m;cat=catOf[m];renderCats();renderMap();renderMus();$('q').value='';renderList()}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;pick(CAT.find(c=>c[0]===cat)[4][0])});
 $('mus').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pick(b.dataset.m)});
 $('map').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pick(b.dataset.m)});
-$('ls').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;showEx(EXi[b.dataset.id]);if(innerWidth<920)$('play').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('ls').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;showEx(EXi[b.dataset.id]);$('play').querySelector('.stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
 $('q').addEventListener('input',renderList);
 $('altb').addEventListener('click',()=>{const o=$('alt').hidden;$('alt').hidden=!o;$('altb').setAttribute('aria-expanded',o)});
 $('eqs').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;altEq=b.dataset.eq;renderAlt()});
@@ -1017,6 +1089,7 @@ $('prv').addEventListener('click',()=>step(-1));$('nxt').addEventListener('click
 function fromHash(){const id=location.hash.slice(1),ex=EXi[id];if(ex){pick(ex.m.find(m=>catOf[m])||ex.m[0]);showEx(ex,1);return 1}return 0}
 addEventListener('hashchange',fromHash);
 renderCats();renderMap();renderMus();renderList();
+$('k1').textContent=fa(EX.length);$('k2').textContent=fa(Object.keys(MU).length);$('k3').textContent=fa(Object.values(FAM).reduce((a,F)=>a+F.items.filter(e=>e.alt).length,0));$('k4').textContent=fa(Object.keys(EQ).length);
 if(!fromHash())showEx(EX[0]);
 setPlay(playing);
 requestAnimationFrame(frame);
